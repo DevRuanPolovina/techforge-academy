@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrícula | TechForge Academy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../index.html"><i class="fa-solid fa-code text-primary me-2"></i>TechForge Academy</a>
+        </div>
+    </nav>
+
+    <main class="container py-5 mt-5">
+        <div class="row g-4">
+            <!-- Carrinho de Compras -->
+            <div class="col-lg-6">
+                <div class="card p-4 shadow-sm">
+                    <h3 class="fw-bold mb-4"><i class="fa-solid fa-cart-shopping text-primary me-2"></i>Seu Carrinho</h3>
+                    <div id="itens-carrinho">
+                        <!-- Injetado via JS -->
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fs-5 fw-bold">
+                        <span>Total:</span>
+                        <span id="total-carrinho" class="text-success">R$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulário Simplificado de Finalização -->
+            <div class="col-lg-6">
+                <div class="card p-4 shadow-sm">
+                    <h3 class="fw-bold mb-4"><i class="fa-solid fa-user-check text-primary me-2"></i>Dados do Aluno</h3>
+                    <form id="formMatricula">
+                        <!-- ID do Aluno fixo para fins de simulação acadêmica rápida -->
+                        <input type="hidden" id="aluno_id" value="1">
+                        <div class="mb-3">
+                            <label class="form-label">Identificação de Teste</label>
+                            <input type="text" class="form-control" value="Aluno de Testes Padrão" readonly>
+                            <small class="text-muted">Como não criamos cadastro, usaremos o Aluno ID: 1 por padrão.</small>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-lg w-100 fw-bold mt-3">Finalizar Matrícula</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderizarCarrinho();
+            
+            document.getElementById('formMatricula').addEventListener('submit', finalizarCompra);
+        });
+
+        function renderizarCarrinho() {
+            const itens = JSON.parse(localStorage.getItem('carrinho')) || [];
+            const container = document.getElementById('itens-carrinho');
+            const totalTxt = document.getElementById('total-carrinho');
+            
+            container.innerHTML = '';
+            let total = 0;
+
+            if (itens.length === 0) {
+                container.innerHTML = '<p class="text-muted">Seu carrinho está vazio.</p>';
+                totalTxt.innerText = 'R$ 0,00';
+                return;
+            }
+
+            itens.forEach((item, index) => {
+                total += parseFloat(item.preco);
+                container.innerHTML += `
+                    <div class="d-flex justify-content-between align-items-center mb-2 p-2 border rounded">
+                        <div>
+                            <h6 class="mb-0 fw-bold">${item.nome}</h6>
+                            <small class="text-success">R$ ${parseFloat(item.preco).toFixed(2)}</small>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger" onclick="removerDoCarrinho(${index})">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            totalTxt.innerText = `R$ ${total.toFixed(2)}`;
+        }
+
+        window.removerDoCarrinho = function(index) {
+            let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            carrinho.splice(index, 1);
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            renderizarCarrinho();
+        };
+
+        function finalizarCompra(e) {
+            e.preventDefault();
+            const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            
+            if (carrinho.length === 0) {
+                alert('Seu carrinho está vazio!');
+                return;
+            }
+
+            // Para manter simples e rápido, registra o primeiro curso do carrinho
+            const matriculaDados = {
+                aluno_id: 1, // Baseado no Aluno Padrão simulado
+                curso_id: carrinho[0].id,
+                valor_pago: carrinho[0].preco
+            };
+
+            fetch('http://localhost:3000/matriculas', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(matriculaDados)
+            })
+            .then(res => res.json())
+            .then(() => {
+                alert('Matrícula realizada com sucesso!');
+                localStorage.removeItem('carrinho');
+                window.location.href = '../index.html';
+            })
+            .catch(() => alert('Erro ao finalizar matrícula.'));
+        }
+    </script>
+</body>
+</html>

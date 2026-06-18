@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin | TechForge Academy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <span class="navbar-brand fw-bold"><i class="fa-solid fa-lock me-2 text-danger"></i>Painel Administrativo</span>
+            <a href="../index.html" class="btn btn-outline-light btn-sm">Sair</a>
+        </div>
+    </nav>
+
+    <main class="container py-5 mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">Controle da Grade de Cursos</h2>
+            <button class="btn btn-primary btn-sm" onclick="alert('Funcionalidade de inserção simplificada no script SQL do projeto.')">
+                <i class="fa-solid fa-plus me-1"></i> Novo Curso
+            </button>
+        </div>
+
+        <div class="table-responsive bg-white rounded shadow-sm border p-3">
+            <table class="table table-hover vertical-align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Categoria</th>
+                        <th>Nível</th>
+                        <th>Preço</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-admin-cursos">
+                    <!-- Gerado dinamicamente -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('http://localhost:3000/cursos')
+                .then(res => res.json())
+                .then(cursos => {
+                    const tbody = document.getElementById('tabela-admin-cursos');
+                    tbody.innerHTML = '';
+                    
+                    cursos.forEach(curso => {
+                        tbody.innerHTML += `
+                            <tr>
+                                <td class="fw-bold">#${curso.id}</td>
+                                <td>${curso.nome}</td>
+                                <td><span class="badge bg-secondary">${curso.categoria}</span></td>
+                                <td><span class="badge bg-light text-dark border">${curso.nivel}</span></td>
+                                <td class="text-success fw-bold">R$ ${parseFloat(curso.preco).toFixed(2)}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-secondary me-1" onclick="alert('Edição simulada para o ID ' + ${curso.id})"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="alert('Exclusão simulada para o ID ' + ${curso.id})"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                });
+        });
+    </script>
+</body>
+</html>

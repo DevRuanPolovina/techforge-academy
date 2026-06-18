@@ -1,0 +1,73 @@
+/* Variáveis de Cores e Fontes - Exigência do Case */
+:root {
+    --primary-color: #0d6efd;    /* Azul Bootstrap Principal */
+    --secondary-color: #111827;  /* Grafite Escuro */
+    --accent-color: #10b981;     /* Verde para Destaques/Matrículas */
+    --light-bg: #f9fafb;         /* Fundo Claro */
+    --text-color: #374151;       /* Cor do Texto Principal */
+    --font-heading: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    padding-top: 56px; /* Compensação para a Navbar Fixa */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--secondary-color);
+    font-weight: 700;
+}
+
+/* Animações e Transições em Cards e Botões */
+.btn, .card {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Efeito Hover nos Cards de Cursos - Exigência do Case */
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+/* Hero Section Personalizada */
+.hero-section {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0d6efd 100%);
+    color: white;
+    padding: 100px 0;
+}
+
+.hero-section h1 {
+    color: white;
+}
+
+/* Footer Estilizado */
+footer {
+    background-color: var(--secondary-color);
+    color: #9ca3af;
+}
+
+footer h5 {
+    color: white;
+}
+
+/* Modo Escuro (Dark Mode Toggle - Opcional/Valorizado) */
+body.dark-mode {
+    --light-bg: #111827;
+    --text-color: #f3f4f6;
+    --secondary-color: #ffffff;
+    background-color: #111827;
+}
+
+body.dark-mode .card {
+    background-color: #1f2937;
+    color: white;
+    border-color: #374151;
+}
+
+body.dark-mode .card h5 {
+    color: white;
+}
